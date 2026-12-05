@@ -22,362 +22,126 @@ Initiated and developed by **MV-TECH**
 
 </div>
 
----
 
-# Table des matières
+## 1. Présentation du projet
 
-1. [Présentation](#1-présentation)
-2. [Contexte et problématique](#2-contexte-et-problématique)
-3. [Vision et objectifs](#3-vision-et-objectifs)
-4. [Périmètre fonctionnel](#4-périmètre-fonctionnel)
-5. [Acteurs et responsabilités](#5-acteurs-et-responsabilités)
-6. [Exigences fonctionnelles](#6-exigences-fonctionnelles)
-7. [Exigences non fonctionnelles](#7-exigences-non-fonctionnelles)
-8. [Règles métier](#8-règles-métier)
-9. [Cas d'utilisation](#9-cas-dutilisation)
-10. [Processus de contractualisation](#10-processus-de-contractualisation)
-11. [Diagrammes de séquence](#11-diagrammes-de-séquence)
-12. [Modèle conceptuel et diagramme de classes](#12-modèle-conceptuel-et-diagramme-de-classes)
-13. [Cycle de vie et états](#13-cycle-de-vie-et-états)
-14. [Architecture logicielle](#14-architecture-logicielle)
-15. [Organisation des packages backend](#15-organisation-des-packages-backend)
-16. [Organisation du frontend](#16-organisation-du-frontend)
-17. [Conception de la base de données](#17-conception-de-la-base-de-données)
-18. [Gestion des documents et intégrité](#18-gestion-des-documents-et-intégrité)
-19. [Invitations et partage sécurisé](#19-invitations-et-partage-sécurisé)
-20. [Sécurité](#20-sécurité)
-21. [Tests et assurance qualité](#21-tests-et-assurance-qualité)
-22. [Installation et configuration](#22-installation-et-configuration)
-23. [Structure du dépôt](#23-structure-du-dépôt)
-24. [Gestion du projet avec GitHub](#24-gestion-du-projet-avec-github)
-25. [Roadmap](#25-roadmap)
-26. [Conventions de développement](#26-conventions-de-développement)
-27. [Risques et limitations](#27-risques-et-limitations)
-28. [Décisions de conception à confirmer](#28-décisions-de-conception)
-29. [Contribution](#29-contribution)
-30. [Licence](#30-licence)
+Contravo est une application web SaaS destinée aux professionnels, freelances, prestataires, entreprises et petites organisations. Elle centralise le processus de contractualisation : rédaction, structuration des clauses, configuration des parties, génération du document, transmission à distance, collecte des signatures, suivi, archivage et téléchargement.
 
----
+La plateforme doit permettre de formaliser un accord professionnel et de le faire signer à distance, y compris lorsque les signataires ne possèdent pas de compte Contravo.
 
-# 1. Présentation
+### 1.1. Vision
 
-Contravo est une application SaaS de gestion et de contractualisation
-électronique destinée aux professionnels, freelances, prestataires,
-entreprises et petites organisations.
+Faire de Contravo un outil simple et fiable permettant à deux ou plusieurs parties de transformer un accord professionnel en document formalisé, signé à distance et conservé avec un historique de preuve.
 
-La plateforme centralise les différentes étapes du processus
-contractuel : rédaction, structuration des clauses, configuration
-des parties, génération documentaire, transmission à distance,
-collecte des signatures, suivi, archivage et téléchargement.
+### 1.2. Problématique
 
-Contravo vise à simplifier la formalisation des accords professionnels
-en réduisant les échanges dispersés, les manipulations documentaires
-et les difficultés liées à la signature à distance.
-
-La plateforme permet également à une personne invitée de consulter
-et de signer un contrat sans nécessairement posséder de compte.
-
-## 1.1. Positionnement
-
-Contravo se positionne comme un logiciel de contractualisation et
-de gestion documentaire.
-
-Il ne constitue pas un cabinet juridique et ne prétend pas remplacer
-un conseil juridique qualifié.
-
-L'assistance par intelligence artificielle est une fonctionnalité
-complémentaire destinée à aider l'utilisateur à structurer et
-améliorer ses contenus contractuels.
-
-## 1.2. Proposition de valeur
-
-> Formaliser un accord, le partager pour signature et conserver une
-> version vérifiable depuis un même espace.
-
----
-
-# 2. Contexte et problématique
-
-La formalisation des accords professionnels repose encore fréquemment
-sur des documents bureautiques, des échanges par email ou messagerie
-et des signatures manuscrites suivies de scans.
+Les processus classiques de contractualisation reposent souvent sur des documents bureautiques, des échanges de fichiers, l'impression, la signature manuscrite, la numérisation et le renvoi des documents.
 
 Ces pratiques peuvent entraîner :
+- Des échanges dispersés et difficiles à suivre.
+- Des oublis dans la rédaction des informations contractuelles.
+- Des retards dans la collecte des signatures.
+- Des conflits entre plusieurs versions d'un document.
+- Une traçabilité insuffisante des actions réalisées.
+- Une conservation des contrats répartie sur plusieurs supports.
 
-- Des délais de validation importants.
-- Des versions concurrentes d'un même contrat.
-- Des oublis de clauses ou d'informations importantes.
-- Des difficultés de suivi des signataires.
-- Une dispersion des documents.
-- Une traçabilité insuffisante.
-- Des manipulations répétitives.
+### 1.3. Objectif général
 
-## 2.1. Problématique générale
-
-Comment concevoir et développer une application web sécurisée
-permettant aux professionnels de formaliser leurs accords,
-de faciliter la rédaction de contrats et de faire signer
-les différentes parties à distance, tout en assurant
-l'intégrité, la traçabilité et la conservation des documents ?
+Concevoir et développer une application web permettant de créer des contrats, de structurer leurs clauses et conditions, de les soumettre à plusieurs parties pour signature électronique et d'en conserver une version finale téléchargeable accompagnée de preuves de validation.
 
 ---
 
-# 3. Vision et objectifs
+## 2. Périmètre fonctionnel
 
-## 3.1. Objectif général
-
-Concevoir et réaliser une application web de gestion de contrats
-permettant aux utilisateurs de créer des documents contractuels,
-de structurer les clauses et conditions, de les soumettre à
-plusieurs parties pour signature électronique et d'en conserver
-une version finale téléchargeable accompagnée de preuves de validation.
-
-## 3.2. Objectifs spécifiques
-
-1. Créer et gérer des contrats en ligne.
-2. Faciliter la rédaction grâce à une assistance IA facultative.
-3. Définir les parties, obligations, montants, échéances et conditions.
-4. Transmettre des invitations via des liens de signature sécurisés.
-5. Permettre une signature électronique avec consentement explicite.
-6. Tracer les événements importants du cycle de vie.
-7. Vérifier l'intégrité des documents grâce à des empreintes cryptographiques.
-8. Générer des PDF lisibles, imprimables et téléchargeables.
-9. Suivre les états des signatures.
-10. Centraliser et archiver les documents contractuels.
-
----
-
-# 4. Périmètre fonctionnel
-
-## 4.1. Fonctionnalités du MVP
+### 2.1. Fonctionnalités du MVP
 
 | Domaine | Fonctionnalités |
 |---|---|
-| Identité | Inscription, authentification, déconnexion et profil |
-| Contrats | Création, modification et suppression des brouillons |
-| Rédaction | Rédaction libre et structuration du contenu |
-| Assistance IA | Organisation, reformulation et proposition de structure |
-| Parties | Gestion des parties contractantes et signataires |
-| Configuration | Montants, devises, dates, clauses et conditions |
-| Prévisualisation | Vérification avant transmission |
-| Documents | Génération du PDF initial |
-| Invitations | Partage par lien ou envoi par email |
-| Consultation | Accès sécurisé sans création de compte |
-| Consentement | Manifestation explicite du consentement |
-| Signature | Signature électronique dessinée |
-| Suivi | Consultation des états et refus |
-| Finalisation | Génération du PDF final |
-| Intégrité | Empreintes SHA-256 initiale et finale |
-| Audit | Journal des événements |
-| Archivage | Conservation et téléchargement |
+| Identité | Inscription, authentification, déconnexion et gestion minimale du profil |
+| Contrats | Création, modification, suppression et sauvegarde des brouillons |
+| Rédaction | Texte libre et structuration des informations contractuelles |
+| Assistance IA | Organisation, reformulation et proposition de structure à partir des informations fournies |
+| Parties | Ajout de plusieurs parties et désignation des signataires |
+| Configuration | Montant, devise, dates, clauses et conditions |
+| Prévisualisation | Vérification du document avant transmission |
+| Documents | Génération du PDF initial et du PDF final |
+| Invitations | Transmission par lien sécurisé ou par email |
+| Signature | Consultation, consentement explicite et signature dessinée |
+| Suivi | État des signatures, refus et expirations |
+| Intégrité | Empreintes SHA-256 des documents initial et final |
+| Historique | Journal des événements importants |
+| Archivage | Conservation et téléchargement des contrats par les utilisateurs autorisés |
 
-## 4.2. Fonctionnalités hors MVP
+### 2.2. Hors périmètre du MVP
 
-- Signature qualifiée par certificat.
-- Intégration à un prestataire de confiance certifié.
-- Paiements et facturation.
+- Signature qualifiée par certificat et intégration à un prestataire de confiance certifié.
+- Paiements intégrés, facturation et comptabilité.
 - Application mobile native.
-- Marketplace de modèles.
-- Négociation avancée et gestion complète des avenants.
-- API publique.
-- Gestion avancée des équipes.
+- Marketplace de modèles de contrats.
+- Workflow avancé de négociation et gestion avancée des avenants.
+- API publique pour intégrations tierces.
+- Gestion avancée des équipes et permissions personnalisables.
 - OCR et import automatique de contrats papier.
 
-## 4.3. Évolutions possibles
+### 2.3. Principe de livraison
 
-Les fonctionnalités hors MVP pourront être évaluées après
-validation du parcours principal :
-
-- Modèles spécialisés.
-- Espaces d'équipe.
-- Signature renforcée.
-- Personnalisation de marque.
-- API et intégrations tierces.
-- Gestion avancée des avenants.
-- Paiements.
-- Abonnements.
+Le parcours complet de contractualisation doit fonctionner sans assistance IA. L'IA constitue une amélioration facultative du processus de rédaction, et non une dépendance du noyau fonctionnel.
 
 ---
 
-# 5. Acteurs et responsabilités
+## 3. Acteurs du système
 
-| ID | Acteur | Responsabilités |
+| Identifiant | Acteur | Responsabilités |
 |---|---|---|
-| A1 | Créateur / propriétaire | Rédiger, configurer, envoyer et suivre ses contrats |
-| A2 | Signataire | Consulter, consentir, signer ou refuser |
-| A3 | Administrateur | Superviser la plateforme et gérer les incidents |
-| A4 | Service IA | Structurer et améliorer le contenu à la demande |
-| A5 | Service de notification | Envoyer les invitations et notifications |
+| A1 | Créateur / propriétaire du contrat | Rédige, configure, envoie, suit et gère ses contrats |
+| A2 | Signataire | Consulte le document, consent et signe ou refuse |
+| A3 | Administrateur plateforme | Supervise les utilisateurs, paramètres et incidents |
+| A4 | Service d'assistance IA | Aide à structurer ou améliorer le contenu à la demande |
+| A5 | Service de notification | Transmet les invitations, confirmations, alertes et rappels par email |
 
-## 5.1. Principes concernant les rôles
-
-Les rôles de créateur et de signataire sont des rôles métier.
-
-Ils ne correspondent pas nécessairement à deux catégories
-d'utilisateurs distinctes.
-
-Une même personne peut créer des contrats et signer ceux
-d'autres personnes, ou signer un contrat qu'elle a créé.
-
-Le système doit donc distinguer les permissions et les contextes
-d'action plutôt que d'imposer un rôle métier unique à chaque compte.
+**Règle importante :** créateur et signataire sont des rôles métier, pas nécessairement deux catégories d'utilisateurs exclusives. Une même personne peut créer certains contrats et signer ceux d'autres personnes.
 
 ---
 
-# 6. Exigences fonctionnelles
+## 4. Diagramme des cas d'utilisation
 
-Les identifiants suivants sont conservés à partir du cahier des charges.
-
-| ID | Fonctionnalité | Description |
-|---|---|---|
-| FR-01 | Inscription | Création d'un compte |
-| FR-02 | Authentification | Connexion et déconnexion |
-| FR-03 | Profil | Gestion des informations professionnelles |
-| FR-04 | Création | Création d'un contrat en brouillon |
-| FR-05 | Édition | Modification d'un brouillon |
-| FR-06 | Assistance IA | Proposition de structure et de rédaction |
-| FR-07 | Parties | Ajout des parties et désignation des signataires |
-| FR-08 | Configuration | Montants, devises, dates, clauses et conditions |
-| FR-09 | Prévisualisation | Vérification du document |
-| FR-10 | PDF | Génération du document PDF |
-| FR-11 | Envoi | Transmission aux signataires |
-| FR-12 | Consultation | Consultation par un signataire autorisé |
-| FR-13 | Consentement | Consentement explicite |
-| FR-14 | Signature | Signature électronique |
-| FR-15 | Suivi | Suivi du statut des signataires |
-| FR-16 | Finalisation | Finalisation après signatures requises |
-| FR-17 | Intégrité | Vérification des empreintes |
-| FR-18 | Téléchargement | Téléchargement par les parties autorisées |
-| FR-19 | Historique | Conservation des événements |
-| FR-20 | Archivage | Consultation des contrats archivés |
-| FR-21 | Refus | Refus de signature |
-| FR-22 | Expiration | Expiration des contrats en attente selon les règles |
-| FR-23 | Notifications | Notifications associées au processus |
-
-Les exigences supplémentaires de partage par lien et par email
-sont des précisions de conception de FR-11 et FR-12. Elles ne
-remplacent pas les exigences initiales.
-
----
-
-# 7. Exigences non fonctionnelles
-
-| ID | Catégorie | Exigence |
-|---|---|---|
-| NFR-01 | Sécurité | Contrôle d'accès par permissions et contexte |
-| NFR-02 | Confidentialité | Documents non exposés publiquement |
-| NFR-03 | Intégrité | Détection des modifications |
-| NFR-04 | Traçabilité | Événements importants protégés |
-| NFR-05 | Performance | Traitements lourds séparés des requêtes synchrones |
-| NFR-06 | Disponibilité | Gestion des interruptions et reprise |
-| NFR-07 | Utilisabilité | Interface claire et responsive |
-| NFR-08 | Maintenabilité | Organisation modulaire |
-| NFR-09 | Évolutivité | Architecture permettant les évolutions |
-| NFR-10 | Idempotence | Absence de duplication des opérations critiques |
-| NFR-11 | Compatibilité | Documents PDF lisibles et imprimables |
-| NFR-12 | Auditabilité | Conservation des éléments de preuve |
-
----
-
-# 8. Règles métier
-
-Les règles métier constituent les invariants du système.
-
-| ID | Règle |
-|---|---|
-| BR-01 | Seul le propriétaire autorisé peut modifier un brouillon |
-| BR-02 | Un contrat envoyé devient immuable |
-| BR-03 | Une modification substantielle nécessite une nouvelle version |
-| BR-04 | Une signature est associée à une version documentaire précise |
-| BR-05 | Une signature exige un consentement explicite |
-| BR-06 | Une double signature doit être empêchée |
-| BR-07 | Un refus empêche la finalisation normale |
-| BR-08 | Toutes les signatures obligatoires sont nécessaires |
-| BR-09 | Une invitation expirée ne permet plus l'accès |
-| BR-10 | Une invitation révoquée ne permet plus l'accès |
-| BR-11 | Les événements importants doivent être horodatés |
-| BR-12 | Un hash permet de vérifier l'intégrité, pas l'identité |
-| BR-13 | Un document privé ne peut être téléchargé sans autorisation |
-| BR-14 | Une opération répétée ne doit pas créer de doublon |
-
-Les règles métier sont appliquées côté backend et ne doivent
-jamais dépendre exclusivement de validations frontend.
-
----
-
-# 9. Cas d'utilisation
-
-## 9.1. Diagramme global des cas d'utilisation
-
-Le diagramme ci-dessous représente les interactions entre
-les acteurs externes et les fonctionnalités du système.
-
-Mermaid ne propose pas de syntaxe native UML Use Case.
-Le diagramme utilise donc un flowchart pour représenter
-les acteurs, cas d'utilisation et relations.
+Le diagramme ci-dessous représente les interactions fonctionnelles entre les acteurs et Contravo. Il utilise une représentation UML par diagramme Mermaid `flowchart`, car Mermaid ne propose pas de diagramme de cas d'utilisation UML natif.
 
 ```mermaid
 flowchart LR
+    Creator["Créateur / Propriétaire"]
+    Signer["Signataire"]
+    Admin["Administrateur"]
+    AI["Service IA"]
+    Mail["Service de notification"]
 
-    Creator["Acteur A1<br/>Créateur / Propriétaire"]
-    Signer["Acteur A2<br/>Signataire"]
-    Admin["Acteur A3<br/>Administrateur"]
-    AI["Acteur A4<br/>Service IA"]
-    Email["Acteur A5<br/>Service Email"]
-
-    subgraph CONTRAVO["SYSTÈME CONTRAVO"]
-
-        subgraph IDENTITY["Gestion des identités"]
-            UC01(["FR-01 Inscription"])
-            UC02(["FR-02 Authentification"])
-            UC03(["FR-03 Gestion du profil"])
-        end
-
-        subgraph CONTRACT["Gestion contractuelle"]
-            UC04(["FR-04 Créer un contrat"])
-            UC05(["FR-05 Modifier un brouillon"])
-            UC06(["FR-06 Assistance IA"])
-            UC07(["FR-07 Gérer les parties"])
-            UC08(["FR-08 Configurer le contrat"])
-            UC09(["FR-09 Prévisualiser"])
-        end
-
-        subgraph DOCUMENT["Gestion documentaire"]
-            UC10(["FR-10 Générer le PDF"])
-            UC11(["Gérer les versions"])
-            UC12(["Calculer SHA-256"])
-            UC13(["FR-18 Télécharger"])
-        end
-
-        subgraph INVITATION["Invitations"]
-            UC14(["FR-11 Envoyer le contrat"])
-            UC15(["Partager un lien"])
-            UC16(["Envoyer par email"])
-            UC17(["Valider une invitation"])
-            UC18(["Gérer expiration et révocation"])
-        end
-
-        subgraph SIGNATURE["Signature"]
-            UC19(["FR-12 Consulter"])
-            UC20(["FR-13 Consentir"])
-            UC21(["FR-14 Signer"])
-            UC22(["FR-21 Refuser"])
-        end
-
-        subgraph TRACKING["Suivi et archivage"]
-            UC23(["FR-15 Suivre les signatures"])
-            UC24(["FR-16 Finaliser"])
-            UC25(["FR-17 Vérifier intégrité"])
-            UC26(["FR-19 Consulter historique"])
-            UC27(["FR-20 Archiver"])
-            UC28(["FR-22 Expiration du contrat"])
-            UC29(["FR-23 Notifications"])
-        end
-
-        UC30(["Administrer la plateforme"])
+    subgraph CONTRAVO["Système Contravo"]
+        UC01(["Créer un compte"])
+        UC02(["S'authentifier"])
+        UC03(["Gérer son profil"])
+        UC04(["Créer un contrat"])
+        UC05(["Modifier un brouillon"])
+        UC06(["Structurer le contrat"])
+        UC07(["Configurer les parties"])
+        UC08(["Définir les clauses et conditions"])
+        UC09(["Prévisualiser le contrat"])
+        UC10(["Générer le PDF initial"])
+        UC11(["Demander une assistance IA"])
+        UC12(["Transmettre le contrat"])
+        UC13(["Consulter le contrat invité"])
+        UC14(["Consentir à la signature"])
+        UC15(["Signer le contrat"])
+        UC16(["Refuser de signer"])
+        UC17(["Suivre les signatures"])
+        UC18(["Finaliser le contrat"])
+        UC19(["Vérifier l'intégrité"])
+        UC20(["Télécharger le PDF final"])
+        UC21(["Consulter l'historique"])
+        UC22(["Consulter les contrats archivés"])
+        UC23(["Administrer la plateforme"])
+        UC24(["Envoyer une notification"])
     end
 
-    Creator --> UC01
     Creator --> UC02
     Creator --> UC03
     Creator --> UC04
@@ -387,31 +151,451 @@ flowchart LR
     Creator --> UC08
     Creator --> UC09
     Creator --> UC10
-    Creator --> UC13
-    Creator --> UC14
-    Creator --> UC15
-    Creator --> UC16
-    Creator --> UC18
-    Creator --> UC23
-    Creator --> UC25
-    Creator --> UC26
-    Creator --> UC27
+    Creator --> UC11
+    Creator --> UC12
+    Creator --> UC17
+    Creator --> UC20
+    Creator --> UC21
+    Creator --> UC22
 
-    Signer --> UC17
-    Signer --> UC19
-    Signer --> UC20
-    Signer --> UC21
-    Signer --> UC22
     Signer --> UC13
+    Signer --> UC14
+    Signer --> UC15
+    Signer --> UC16
+    Signer --> UC20
 
-    Admin --> UC30
+    Admin --> UC23
+    Admin --> UC21
 
-    AI --> UC06
-    Email --> UC16
-    Email --> UC29
+    AI --> UC11
+    Mail --> UC24
 
-    UC14 -. "inclut" .-> UC10
-    UC14 -. "inclut" .-> UC12
+    UC04 -.-> UC05
+    UC04 -.-> UC06
+    UC06 -.-> UC07
+    UC06 -.-> UC08
+    UC09 -.-> UC10
+    UC11 -.-> UC06
+    UC12 -.-> UC24
+    UC15 -.-> UC18
+    UC16 -.-> UC17
+    UC18 -.-> UC19
+    UC18 -.-> UC20
+```
+
+---
+
+## 5. Règles métier
+
+Les règles métier doivent être centralisées dans le backend. Le frontend ne constitue pas une autorité pour valider une opération contractuelle.
+
+| Identifiant | Règle |
+|---|---|
+| BR-01 | Un contrat nouvellement créé possède le statut `DRAFT`. |
+| BR-02 | Seul un brouillon peut être modifié librement. |
+| BR-03 | Un contrat ne peut être transmis que si ses informations obligatoires sont valides. |
+| BR-04 | Un contrat transmis possède une version documentaire figée. |
+| BR-05 | Chaque signataire doit être associé à une invitation de signature valide. |
+| BR-06 | Un signataire doit consulter le document et exprimer explicitement son consentement avant de signer. |
+| BR-07 | Un signataire peut signer ou refuser de signer. |
+| BR-08 | Une signature ne peut être enregistrée qu'une seule fois pour une invitation et une version données. |
+| BR-09 | Le contrat est finalisé lorsque toutes les signatures requises ont été recueillies. |
+| BR-10 | Une invitation expirée ou révoquée ne permet plus de signer. |
+| BR-11 | Une version de contrat déjà soumise à signature ne doit pas être modifiée. |
+| BR-12 | Toute modification nécessitant une nouvelle soumission doit produire une nouvelle version et invalider les invitations de l'ancienne version selon les règles retenues. |
+| BR-13 | Le téléchargement d'un document est soumis à une autorisation explicite. |
+| BR-14 | Les événements importants du cycle de vie doivent être historisés. |
+| BR-15 | Les empreintes SHA-256 doivent être calculées sur les fichiers exacts concernés. |
+
+### 5.1. Invitations et durée de validité
+
+Deux modes de transmission sont prévus :
+
+1. **Lien de partage sécurisé :** le créateur récupère une URL contenant un jeton aléatoire permettant au signataire d'accéder au contrat.
+2. **Invitation par email :** le système envoie au signataire un email contenant son lien personnel.
+
+Dans les deux cas, l'accès repose sur une invitation sécurisée et limitée dans le temps.
+
+La durée de validité proposée par défaut est de **3 jours**, configurable au moment de l'envoi. Cette durée constitue une décision de conception à confirmer.
+
+Un lien doit pouvoir être révoqué. L'expiration ou la révocation doit être vérifiée côté serveur à chaque accès sensible.
+
+---
+
+## 6. Cycle de vie d'un contrat
+
+```mermaid
+stateDiagram-v2
+    [*] --> DRAFT
+
+    DRAFT --> PENDING_SIGNATURE : Transmission du contrat
+    DRAFT --> CANCELLED : Annulation du brouillon
+
+    PENDING_SIGNATURE --> PARTIALLY_SIGNED : Une partie signe
+    PENDING_SIGNATURE --> SIGNED : Toutes les parties signent
+    PENDING_SIGNATURE --> REFUSED : Refus d'un signataire
+    PENDING_SIGNATURE --> EXPIRED : Expiration des invitations
+    PENDING_SIGNATURE --> CANCELLED : Annulation par le créateur
+
+    PARTIALLY_SIGNED --> PARTIALLY_SIGNED : Signature supplémentaire
+    PARTIALLY_SIGNED --> SIGNED : Toutes les signatures recueillies
+    PARTIALLY_SIGNED --> REFUSED : Refus d'un signataire
+    PARTIALLY_SIGNED --> EXPIRED : Expiration selon les règles définies
+    PARTIALLY_SIGNED --> CANCELLED : Annulation autorisée
+
+    SIGNED --> [*]
+    REFUSED --> [*]
+    EXPIRED --> [*]
+    CANCELLED --> [*]
+```
+
+Les transitions doivent être contrôlées dans le domaine métier. Une requête HTTP ne doit jamais pouvoir imposer directement un statut arbitraire.
+
+---
+
+## 7. Diagrammes de séquence
+
+### 7.1. Création et préparation d'un contrat
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Creator as Créateur
+    participant Front as Angular
+    participant API as Spring Boot API
+    participant Contract as Contract Module
+    participant DB as PostgreSQL
+    participant AI as AI Provider
+
+    Creator->>Front: Saisir les informations du contrat
+    Front->>API: POST /api/contracts
+    API->>Contract: createDraft(command)
+    Contract->>DB: Enregistrer le brouillon
+    DB-->>Contract: Contrat créé
+    Contract-->>API: ContractResponse
+    API-->>Front: 201 Created
+    Front-->>Creator: Afficher le brouillon
+
+    opt Assistance IA demandée
+        Creator->>Front: Demander une proposition de rédaction
+        Front->>API: POST /api/contracts/{id}/ai-assistance
+        API->>Contract: requestWritingAssistance(command)
+        Contract->>AI: Envoyer les informations autorisées
+        AI-->>Contract: Proposition de rédaction
+        Contract-->>API: AIProposal
+        API-->>Front: 200 OK
+        Front-->>Creator: Afficher la proposition
+        Creator->>Front: Valider ou modifier la proposition
+        Front->>API: PUT /api/contracts/{id}
+        API->>Contract: updateDraft(command)
+        Contract->>DB: Mettre à jour le brouillon
+        DB-->>Contract: Confirmation
+        Contract-->>API: ContractResponse
+        API-->>Front: 200 OK
+    end
+```
+
+### 7.2. Transmission du contrat et création des invitations
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Creator as Créateur
+    participant Front as Angular
+    participant API as Spring Boot API
+    participant Contract as Contract Module
+    participant Invitation as Invitation Module
+    participant Document as Document Module
+    participant DB as PostgreSQL
+    participant Email as Email Provider
+
+    Creator->>Front: Valider et transmettre le contrat
+    Front->>API: POST /api/contracts/{id}/send
+    API->>Contract: ValidateAndSend(command)
+    Contract->>DB: Charger contrat et signataires
+    DB-->>Contract: Données du contrat
+    Contract->>Contract: Vérifier les règles métier
+
+    Contract->>Document: GenerateInitialPdf(contract)
+    Document->>Document: Générer le PDF et calculer SHA-256
+    Document->>DB: Enregistrer métadonnées et référence privée
+    Document-->>Contract: DocumentVersion
+
+    loop Pour chaque signataire
+        Contract->>Invitation: CreateInvitation(party, version)
+        Invitation->>Invitation: Générer un token aléatoire
+        Invitation->>Invitation: Calculer le hash du token
+        Invitation->>DB: Enregistrer invitation et expiration
+        DB-->>Invitation: Invitation créée
+
+        opt Mode email sélectionné
+            Invitation->>Email: Envoyer le lien personnel
+            Email-->>Invitation: Résultat d'envoi
+        end
+    end
+
+    Contract->>DB: Passer le contrat à PENDING_SIGNATURE
+    DB-->>Contract: Confirmation
+    Contract-->>API: SendResult
+    API-->>Front: 200 OK
+    Front-->>Creator: Confirmer la transmission
+```
+
+### 7.3. Consultation et signature par un signataire
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Signer as Signataire
+    participant Front as Angular
+    participant API as Spring Boot API
+    participant Invitation as Invitation Module
+    participant Contract as Contract Module
+    participant Signature as Signature Module
+    participant DB as PostgreSQL
+    participant Audit as Audit Module
+
+    Signer->>Front: Ouvrir le lien personnel
+    Front->>API: GET /api/signing-invitations/{token}
+    API->>Invitation: ValidateToken(token)
+    Invitation->>Invitation: Vérifier le hash du token
+    Invitation->>DB: Vérifier expiration, révocation et statut
+    DB-->>Invitation: Résultat de validation
+
+    alt Invitation invalide
+        Invitation-->>API: Accès refusé
+        API-->>Front: 403 Forbidden
+        Front-->>Signer: Afficher le lien invalide ou expiré
+    else Invitation valide
+        Invitation->>Contract: LoadSigningDocument()
+        Contract->>DB: Charger la version immuable
+        DB-->>Contract: Document
+        Contract-->>API: Document à consulter
+        API-->>Front: 200 OK
+        Front-->>Signer: Afficher le contrat
+
+        Signer->>Front: Accepter les conditions de signature
+        Front->>API: POST /api/signatures/consent
+        API->>Signature: RecordConsent(command)
+        Signature->>DB: Enregistrer le consentement
+        DB-->>Signature: Confirmation
+        Signature-->>API: Consent enregistré
+        API-->>Front: 200 OK
+
+        Signer->>Front: Dessiner et confirmer sa signature
+        Front->>API: POST /api/signatures
+        API->>Signature: Sign(command)
+        Signature->>DB: Vérifier invitation et absence de signature
+        DB-->>Signature: Vérifications validées
+        Signature->>Signature: Vérifier consentement et version
+        Signature->>DB: Enregistrer la signature
+        Signature->>Audit: Enregistrer SIGNED
+        Signature->>Contract: NotifySignatureRecorded()
+        Contract->>DB: Mettre à jour le statut
+        DB-->>Contract: Statut mis à jour
+        Contract-->>Signature: Résultat
+        Signature-->>API: SignatureResponse
+        API-->>Front: 201 Created
+        Front-->>Signer: Confirmer la signature
+    end
+```
+
+### 7.4. Finalisation et vérification de l'intégrité
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Contract as Contract Module
+    participant Signature as Signature Module
+    participant Document as Document Module
+    participant Hash as Hash Service
+    participant Storage as Private Object Storage
+    participant DB as PostgreSQL
+    participant Audit as Audit Module
+
+    Contract->>Signature: CountRequiredSignatures(contractId)
+    Signature->>DB: Charger les signatures requises
+    DB-->>Signature: Signatures enregistrées
+    Signature-->>Contract: Résultat du contrôle
+
+    alt Toutes les signatures sont présentes
+        Contract->>Document: GenerateFinalDocument(contractId)
+        Document->>Storage: Charger la version initiale
+        Storage-->>Document: PDF initial
+        Document->>Document: Produire le PDF final
+        Document->>Hash: CalculateSHA256(finalPdf)
+        Hash-->>Document: Empreinte SHA-256
+        Document->>Storage: Enregistrer le PDF final
+        Storage-->>Document: Référence du fichier
+        Document->>DB: Enregistrer version finale et empreinte
+        DB-->>Document: Confirmation
+        Document-->>Contract: FinalDocument
+        Contract->>DB: Passer le contrat à SIGNED
+        Contract->>Audit: Enregistrer CONTRACT_FINALIZED
+        Audit->>DB: Enregistrer l'événement
+        DB-->>Audit: Confirmation
+    else Signatures manquantes
+        Contract-->>Signature: Finalisation impossible
+    end
+```
+
+---
+
+## 8. Diagramme de classes
+
+Ce diagramme représente le modèle conceptuel préliminaire. Il ne constitue pas encore le schéma relationnel définitif. Les attributs et associations devront être stabilisés lors de la conception détaillée.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class User {
+        +UUID id
+        +String email
+        +String passwordHash
+        +String displayName
+        +UserStatus status
+        +Instant createdAt
+    }
+
+    class Contract {
+        +UUID id
+        +String reference
+        +String title
+        +String content
+        +Decimal amount
+        +String currency
+        +ContractStatus status
+        +LocalDate startDate
+        +LocalDate endDate
+        +Instant createdAt
+        +Instant updatedAt
+    }
+
+    class ContractParty {
+        +UUID id
+        +String name
+        +String email
+        +PartyRole role
+        +Integer signingOrder
+        +PartyStatus status
+    }
+
+    class SigningInvitation {
+        +UUID id
+        +String tokenHash
+        +Instant expiresAt
+        +Instant revokedAt
+        +InvitationStatus status
+        +Instant createdAt
+    }
+
+    class Signature {
+        +UUID id
+        +String signatureReference
+        +String method
+        +Boolean consent
+        +Instant consentedAt
+        +Instant signedAt
+    }
+
+    class ContractDocument {
+        +UUID id
+        +Integer version
+        +String storageKey
+        +String documentType
+        +String sha256Hash
+        +Instant createdAt
+    }
+
+    class ContractEvent {
+        +UUID id
+        +String actor
+        +String eventType
+        +String metadata
+        +Instant occurredAt
+    }
+
+    class VerificationProof {
+        +UUID id
+        +String proofType
+        +String data
+        +Instant createdAt
+    }
+
+    class Clause {
+        +UUID id
+        +String title
+        +String body
+        +Integer position
+    }
+
+    class ContractStatus {
+        <<enumeration>>
+        DRAFT
+        PENDING_SIGNATURE
+        PARTIALLY_SIGNED
+        SIGNED
+        REFUSED
+        EXPIRED
+        CANCELLED
+    }
+
+    class InvitationStatus {
+        <<enumeration>>
+        PENDING
+        USED
+        EXPIRED
+        REVOKED
+    }
+
+    class PartyStatus {
+        <<enumeration>>
+        PENDING
+        SIGNED
+        REFUSED
+    }
+
+    class UserStatus {
+        <<enumeration>>
+        ACTIVE
+        DISABLED
+    }
+
+    class PartyRole {
+        <<enumeration>>
+        CREATOR
+        SIGNER
+        OBSERVER
+    }
+
+    User "1" --> "0..*" Contract : owns
+    Contract "1" *-- "1..*" ContractParty : includes
+    ContractParty "1" --> "0..*" SigningInvitation : receives
+    ContractParty "1" --> "0..*" Signature : produces
+    Contract "1" *-- "1..*" ContractDocument : versions
+    Contract "1" *-- "0..*" ContractEvent : records
+    Contract "1" *-- "0..*" Clause : contains
+    ContractDocument "1" --> "0..*" Signature : signedVersion
+    ContractDocument "1" *-- "0..*" VerificationProof : proofs
+    ContractParty --> PartyRole
+    ContractParty --> PartyStatus
+    Contract --> ContractStatus
+    SigningInvitation --> InvitationStatus
+    User --> UserStatus
+```
+
+### 8.1. Responsabilités des principales classes
+
+- **User :** représente un utilisateur authentifié de la plateforme.
+- **Contract :** porte les informations et le cycle de vie du contrat.
+- **ContractParty :** représente une partie impliquée dans le contrat et son rôle.
+- **SigningInvitation :** contrôle l'accès sécurisé d'un signataire.
+- **Signature :** conserve l'acte de signature, le consentement et la référence de la version signée.
+- **ContractDocument :** représente une version documentaire immuable et son empreinte.
+- **ContractEvent :** conserve les événements importants du cycle de vie.
+- **VerificationProof :** représente les données de vérification associées à un document.
+- **Clause :** représente une clause structurée lorsque
     UC14 -. "inclut" .-> UC11
     UC21 -. "nécessite" .-> UC20
     UC24 -. "nécessite" .-> UC21
